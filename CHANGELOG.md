@@ -1,5 +1,9 @@
 # KavyaSetu Changelog
 
+## 2026-11-22
+- README: the Tests section now records the PHPUnit pin (`phpunit/phpunit` ^11.5.3) and the re-verification date 2026-11-22
+- Re-verified: the suite is still only the two scaffold `ExampleTest`s (one Feature, one Unit) plus the shared `TestCase.php`; the 9 `app/` PHP files, 10 Blade views, 3 migrations, 10 config files, and the 17 `Route::` declarations in `routes/web.php` are all unchanged from the 2026-11-20 check
+
 ## 2026-11-20
 - README: the structure table now records the routes row as re-verified 2026-11-20
 - Re-verified: `routes/web.php` still holds 17 `Route::` declarations (15 registrations: 9 GET, 4 POST, 1 PUT, 1 DELETE, inside 2 middleware groups) with 13 named routes, the feed still uses `simplePaginate(12)` and My poems `simplePaginate(10)`, the 10 Blade views and 9 `app/` PHP files are unchanged, the 3 migrations and 10 config files still match the README, and `composer.json` still pins Laravel 12 on PHP 8.2 with PHPUnit 11 as the README states
