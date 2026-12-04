@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-04
+- README: `composer run dev` now says what it actually does — it starts four processes (server, queue listener, pail log tail, Vite), not just the web server; `php artisan serve` alone is the server-only option
+- README: new Deployment section — both Vercel production deploys failed 2026-12-03 for the changelog-only commit `07911df`, so the failure is not from that change; the live site still serves the previous version, and the Vercel build logs need checking with Saurav's Vercel access
+- README: the Tests section now notes `composer run test` (clears the config cache, then runs the suite) for use after `.env`/config changes, and the routes and Tests sections now record re-verification 2026-12-04
+- Re-verified: `routes/web.php` still holds 17 `Route::` declarations (15 registrations: 9 GET, 4 POST, 1 PUT, 1 DELETE, inside 2 middleware groups) with 13 named routes, the feed still uses `simplePaginate(12)` and My poems `simplePaginate(10)`, the 10 Blade views and 9 `app/` PHP files are unchanged, the 3 migrations and 10 config files still match the README, `composer.json` still pins Laravel 12 on PHP 8.2 with PHPUnit 11.5.3 (3 runtime + 7 dev dependencies), and the suite is still only the two scaffold `ExampleTest`s plus the shared `TestCase.php`; no repo-relevant work shipped since 2026-11-24, so no user-facing change today
+
 ## 2026-12-03
 - README: the routes and Tests sections now record re-verification 2026-12-03
 - `.env.example`: documents the database-backed session/cache/queue table env vars (`SESSION_TABLE`, `DB_CACHE_TABLE`, `DB_CACHE_LOCK_TABLE`, `DB_QUEUE_TABLE`) — config reads all four but the example listed none; the commented values match the tables the 2026-11-18 migration creates
