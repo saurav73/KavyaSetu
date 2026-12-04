@@ -49,7 +49,10 @@ The production app is deployed on Vercel.
 php artisan test
 ```
 
-The suite is currently only the Laravel scaffold `ExampleTest`s (one Feature,
+`composer run test` does the same thing after clearing the config cache
+(`config:clear`, then `php artisan test`) — use it after changing `.env` or
+config files so stale cached config cannot mask a failure. The suite is
+currently only the Laravel scaffold `ExampleTest`s (one Feature,
 one Unit); there are no app-specific tests yet. Tests run on PHPUnit 11
 (`phpunit/phpunit` ^11.5.3 in `composer.json`) — re-verified 2026-12-04.
 The `tests/` tree holds those two `ExampleTest`s plus the shared `TestCase.php`
