@@ -26,7 +26,7 @@ php artisan key:generate
 # (skip this step if you switch DB_CONNECTION to sqlite):
 #   mysql -u root -p -e "CREATE DATABASE kavyasetu;"
 php artisan migrate   # creates users, poems, plus the sessions, cache, and jobs tables
-composer run dev        # or: php artisan serve
+composer run dev        # starts the server, queue listener, log tail (pail) and Vite together (see composer.json `dev` script); use `php artisan serve` alone if you only want the web server
 ```
 
 Shortcut: `composer run setup` does the install, key generation, migrate,
