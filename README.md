@@ -34,6 +34,15 @@ and frontend build in one go (still create the MySQL database first).
 
 Open `http://127.0.0.1:8000`, register an account, and publish your first poem.
 
+## Deployment
+
+The production app is deployed on Vercel.
+
+> **Status 2026-12-03:** both production deploys failed for the changelog-only
+> commit `07911df` — the failure is not from that change, and the live site is
+> still serving the previous version. The Vercel build logs need checking, which
+> requires Saurav's Vercel access; nothing new goes live until that is resolved.
+
 ## Tests
 
 ```bash
