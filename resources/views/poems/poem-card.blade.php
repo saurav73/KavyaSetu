@@ -13,9 +13,9 @@
         <div class="flex items-center justify-between text-sm text-gray-500">
             <div class="flex items-center">
                 <span>by</span>
-                <a href="#" class="ml-1.5 font-medium text-indigo-700 hover:underline">
+                <span class="ml-1.5 font-medium text-indigo-700">
                     {{ $poem->user->name }}
-                </a>
+                </span>
             </div>
             <time datetime="{{ $poem->created_at }}" class="text-gray-500">
                 {{ $poem->created_at->diffForHumans() }}
