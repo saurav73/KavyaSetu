@@ -38,9 +38,11 @@ Open `http://127.0.0.1:8000`, register an account, and publish your first poem.
 
 The production app is deployed on Vercel.
 
-> **Status 2026-12-03:** both production deploys failed for the changelog-only
-> commit `07911df` — the failure is not from that change, and the live site is
-> still serving the previous version. The Vercel build logs need checking, which
+> **Status 2026-12-05:** the production deploy failed again on 2026-12-04 for
+> commit `a67cb1c`, after the two failures on 2026-12-03 for `07911df` — and
+> as of 2026-12-04 both Vercel project addresses return 404, so there is no
+> live version of the site at all (the earlier "still serving the previous
+> version" note was wrong). The Vercel build logs need checking, which
 > requires Saurav's Vercel access; nothing new goes live until that is resolved.
 
 ## Tests

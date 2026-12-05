@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-05
+- Fixed the public poem feed: `poems/index.blade.php` included `poems.components.poem-card`, a view that does not exist (the partial is `poems/poem-card.blade.php`), so `/poems` threw a "View not found" error whenever a published poem existed
+- Fixed `poems/create.blade.php`: the `<form>` and the outer page `<div>` were never closed (the matching edit view closes both)
+- Removed the dead `href="#"` link on the author name in `poems/poem-card.blade.php` — there is no author profile route, so the name is now plain styled text
+- README: the Deployment section now records that the 2026-12-04 deploy for `a67cb1c` also failed and that both Vercel project addresses return 404 as of 2026-12-04 — there is no live version of the site at all, correcting the earlier "still serving the previous version" note; the Vercel build logs still need checking with Saurav's Vercel access
+
 ## 2026-12-04
 - README: `composer run dev` now says what it actually does — it starts four processes (server, queue listener, pail log tail, Vite), not just the web server; `php artisan serve` alone is the server-only option
 - README: new Deployment section — both Vercel production deploys failed 2026-12-03 for the changelog-only commit `07911df`, so the failure is not from that change; the live site still serves the previous version, and the Vercel build logs need checking with Saurav's Vercel access
