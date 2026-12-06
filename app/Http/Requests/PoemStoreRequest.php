@@ -30,7 +30,11 @@ class PoemStoreRequest extends FormRequest
         return [
             'title' => 'required|string|max:255',
             'body' => 'required|string|min:10',
-            'is_published' => 'nullable|boolean',
+            // No is_published here on purpose: the create form has no Publish
+            // checkbox and new poems always save as drafts — publishing only
+            // happens via the edit form (PoemUpdateRequest). Accepting the
+            // field here let a crafted request publish on create, and the
+            // store flash message ("saved as a draft") would then be wrong.
         ];
     }
 
