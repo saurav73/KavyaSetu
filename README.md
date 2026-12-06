@@ -56,7 +56,7 @@ php artisan test
 config files so stale cached config cannot mask a failure. The suite is
 currently only the Laravel scaffold `ExampleTest`s (one Feature,
 one Unit); there are no app-specific tests yet. Tests run on PHPUnit 11
-(`phpunit/phpunit` ^11.5.3 in `composer.json`) — re-verified 2026-12-04.
+(`phpunit/phpunit` ^11.5.3 in `composer.json`) — re-verified 2026-12-06.
 The `tests/` tree holds those two `ExampleTest`s plus the shared `TestCase.php`
 base class, counted from `tests/`.
 
@@ -72,7 +72,7 @@ base class, counted from `tests/`.
 | `app/Policies/PoemPolicy.php` | Author-only edit/delete ownership rules |
 | `app/Models/Poem.php` | Poem model — slugs, publishing, soft deletes |
 | `app/Models/User.php` | User model |
-| `routes/web.php` | Public poem feed + guest/auth route groups (17 `Route::` declarations: 15 route registrations — 9 GET, 4 POST, 1 PUT, 1 DELETE — inside 2 middleware groups, 13 of them named; re-verified 2026-12-04) |
+| `routes/web.php` | Public poem feed + guest/auth route groups (17 `Route::` declarations: 15 route registrations — 9 GET, 4 POST, 1 PUT, 1 DELETE — inside 2 middleware groups, 13 of them named; re-verified 2026-12-06) |
 | `AUTHENTICATION_GUIDE.md` | How authentication works in this app |
 | `database/migrations/` | 3 migrations: `create_users_table`, `create_poems_table`, `create_sessions_cache_and_jobs_tables` |
 | `database/factories/` + `database/seeders/` | Scaffold `UserFactory` + `DatabaseSeeder` only (the seeder creates one test user, `test@example.com`); no poem factory or seeder yet — counted from `database/` |
