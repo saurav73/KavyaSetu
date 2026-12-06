@@ -47,7 +47,7 @@
 
                     <div class="flex items-center space-x-3">
                         <img 
-                            src="https://ui-avatars.com/api/?name={{ auth()->user()->name }}" 
+                            src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}" 
                             class="w-10 h-10 rounded-full"
                             alt="avatar">
 
