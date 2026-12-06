@@ -17,7 +17,7 @@
                     {{ $poem->user->name }}
                 </span>
             </div>
-            <time datetime="{{ $poem->created_at }}" class="text-gray-500">
+            <time datetime="{{ $poem->created_at->toIso8601String() }}" class="text-gray-500">
                 {{ $poem->created_at->diffForHumans() }}
             </time>
         </div>
