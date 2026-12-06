@@ -1,5 +1,15 @@
 # KavyaSetu Changelog
 
+## 2026-12-06
+- Fixed the success flash being silently dropped: store/update redirect to `poems.show` and register/logout redirect to `poems.index`, but neither view rendered `session('success')` — only `poems.my` did — so "saved as a draft", "Poem updated", "Registration successful", and "logged out" were never seen; both pages now show the same green banner `poems.my` already uses
+- Fixed a draft bypass: `PoemStoreRequest` accepted `is_published` and `store()` mass-assigned the validated input, so a crafted POST to `/poems` with `is_published=1` published immediately, contradicting the create form (no Publish checkbox), the auth guide, and the "saved as a draft" flash — new poems now always save as drafts; publishing via the edit form is unchanged
+- Fixed `Poem::generateUniqueSlug()` saving an empty slug when a title slugifies to nothing (a title of only symbols, or with no ASCII transliteration), which broke slug-based URLs — it now falls back to `poem` as the base, with the existing uniqueness loop suffixing on collision
+- Fixed the poem-card `<time datetime>` value: it rendered the raw timestamp (`2026-12-06 10:00:00`), which is not a valid HTML datetime — it now uses `toIso8601String()`; the visible text stays as `diffForHumans()`
+- Fixed the My Poems avatar URL: the user name was interpolated raw into the ui-avatars query string, so a name containing `&`, `?`, or `#` would split the query and request the wrong avatar — the name is now `urlencode()`d
+- `AUTHENTICATION_GUIDE.md`: documents that there is no password-reset flow — no `password.request` route exists, so the login form's "Forgot your password?" link never renders and a forgotten password has no self-service recovery yet
+- README: the routes and Tests sections now record re-verification 2026-12-06
+- Re-verified: `routes/web.php` still holds 17 `Route::` declarations (15 registrations: 9 GET, 4 POST, 1 PUT, 1 DELETE, inside 2 middleware groups) with 13 named routes, the feed still uses `simplePaginate(12)` and My poems `simplePaginate(10)`, the 10 Blade views and 9 `app/` PHP files are unchanged, the 3 migrations and 10 config files still match the README, `composer.json` still pins Laravel 12 on PHP 8.2 with PHPUnit 11.5.3, and the suite is still only the two scaffold `ExampleTest`s plus the shared `TestCase.php`; no repo-relevant work shipped since 2026-12-05, so no user-facing change today beyond the fixes above. Note: today's push will trigger another Vercel deploy attempt; the result still needs checking with Saurav's Vercel access, and there is still no live site.
+
 ## 2026-12-05
 - Fixed the public poem feed: `poems/index.blade.php` included `poems.components.poem-card`, a view that does not exist (the partial is `poems/poem-card.blade.php`), so `/poems` threw a "View not found" error whenever a published poem existed
 - Fixed `poems/create.blade.php`: the `<form>` and the outer page `<div>` were never closed (the matching edit view closes both)
