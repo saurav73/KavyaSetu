@@ -72,6 +72,14 @@ class Poem extends Model
     protected static function generateUniqueSlug(string $title, ?int $exceptId = null): string
     {
         $base = Str::slug($title);
+
+        // A title made only of symbols (or with no ASCII transliteration)
+        // slugifies to an empty string, which would break slug-based URLs —
+        // fall back to a plain base and let the uniqueness loop suffix it.
+        if ($base === '') {
+            $base = 'poem';
+        }
+
         $slug = $base;
         
 
