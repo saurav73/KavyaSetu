@@ -135,12 +135,19 @@ class Poem extends Model
     }
 
     /**
+     * Get the poem's word count
+     */
+    public function getWordCountAttribute(): int
+    {
+        return str_word_count(strip_tags($this->body));
+    }
+
+    /**
      * Get approximate reading time in minutes
      */
     public function getReadingTimeAttribute(): int
     {
-        $wordCount = str_word_count(strip_tags($this->body));
-        return max(1, (int) ceil($wordCount / 200)); // ~200 words per minute
+        return max(1, (int) ceil($this->word_count / 200)); // ~200 words per minute
     }
 
     /**

@@ -68,7 +68,7 @@
         </div>
         <div>
             <p class="text-sm text-gray-600">Word Count</p>
-            <p class="text-2xl font-bold text-gray-900">{{ str_word_count(strip_tags($poem->body)) }}</p>
+            <p class="text-2xl font-bold text-gray-900">{{ $poem->word_count }}</p>
         </div>
     </div>
 
