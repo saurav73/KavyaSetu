@@ -7,7 +7,7 @@
         </h2>
 
         <div class="prose prose-sm text-gray-700 line-clamp-5 mb-5">
-            {!! nl2br(e($poem->body)) !!}
+            {{ $poem->excerpt }}
         </div>
 
         <div class="flex items-center justify-between text-sm text-gray-500">
