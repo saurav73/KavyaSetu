@@ -80,7 +80,7 @@ class Poem extends Model
         }
 
         $slug = $base;
-        
+
 
         $attempts = 0;
         while (
