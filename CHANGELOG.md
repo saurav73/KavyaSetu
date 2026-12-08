@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-08
+- Fixed the stale comment in the `Poem` model's `updating` hook: it said the slug regenerates "if the slug wasn't manually changed", implying a manual slug change is possible — there is no such option (no slug field in the edit form, `PoemUpdateRequest` does not accept one, as the README established 2026-12-07); the comment now says what the code checks, that no slug was set in the same update
+- Removed the unused `HasFactory` trait from `Poem`: there is no `PoemFactory` (`database/factories` holds only `UserFactory.php`) and nothing calls `Poem::factory()`, so the trait was dead weight; the README already documents "no poem factory"
+- Removed a trailing-whitespace-only line inside `Poem::generateUniqueSlug()` (pint hygiene, no code change)
+- Re-verified: `routes/web.php` still holds 17 `Route::` declarations, the 10 Blade views, 9 `app/` PHP files, 3 migrations and 10 config files still match the README, `composer.json` still pins Laravel 12 with PHPUnit 11.5.3, and the suite is still only the two scaffold `ExampleTest`s plus the shared `TestCase.php`; no repo-relevant work shipped since 2026-12-07, so no user-facing change today beyond the fixes above. Note: today's push will trigger another Vercel deploy attempt; the result still needs checking with Saurav's Vercel access, and there is still no live site.
+
 ## 2026-12-07
 - Fixed the public feed cards shipping the full poem body: `poems/poem-card.blade.php` rendered the entire body and relied on `line-clamp-5` to hide the rest visually, so every feed page carried every poem in full in the HTML — the card now uses the model's `excerpt` accessor (160 chars), which was built for previews/cards and previously used only by My Poems
 - Added a `word_count` accessor to `Poem`: the show view computed the count inline (`str_word_count(strip_tags($poem->body))`) while the reading-time accessor computed the same value separately — both now use the one accessor, so the count is worked out once per page
