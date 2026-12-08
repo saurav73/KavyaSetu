@@ -57,7 +57,7 @@ class Poem extends Model
         });
 
         static::updating(function (Poem $poem) {
-            // If the title changed and the slug wasn't manually changed,
+            // If the title changed and no slug was set in the same update,
             // regenerate a unique slug based on the new title.
             if ($poem->isDirty('title') && ! $poem->isDirty('slug')) {
                 $poem->slug = self::generateUniqueSlug($poem->title, $poem->id);
