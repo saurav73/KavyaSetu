@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -55,7 +56,7 @@ class User extends Authenticatable
     /**
      * Get all poems written by this user
      */
-    public function poems()
+    public function poems(): HasMany
     {
         return $this->hasMany(Poem::class);
     }
