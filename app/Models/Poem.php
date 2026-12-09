@@ -84,7 +84,10 @@ class Poem extends Model
 
         $attempts = 0;
         while (
-            self::where('slug', $slug)
+            // withTrashed: the slug column has a unique index, so a slug held
+            // by a soft-deleted poem still blocks reuse at the database level
+            // even though the default query scope hides trashed rows.
+            self::withTrashed()->where('slug', $slug)
                 ->when($exceptId, fn($q) => $q->where('id', '!=', $exceptId))
                 ->exists()
         ) {
