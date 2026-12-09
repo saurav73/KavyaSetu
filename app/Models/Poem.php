@@ -133,7 +133,7 @@ class Poem extends Model
      */
     public function getExcerptAttribute(): string
     {
-        return Str::limit(strip_tags($this->body), 160);
+        return Str::limit($this->body, 160);
     }
 
     /**
@@ -141,7 +141,7 @@ class Poem extends Model
      */
     public function getWordCountAttribute(): int
     {
-        return str_word_count(strip_tags($this->body));
+        return str_word_count($this->body);
     }
 
     /**
