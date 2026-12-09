@@ -1,5 +1,12 @@
 # KavyaSetu Changelog
 
+## 2026-12-09
+- Fixed slug generation colliding with soft-deleted poems: `Poem::generateUniqueSlug()` checked uniqueness without trashed rows, but the `slug` column has a unique index, so recreating a poem with the same title as a deleted one passed the check and then failed the insert — the check now uses `withTrashed()`, so such slugs get suffixed instead
+- Fixed `PoemPolicy` view checks auto-denying guests: `viewAny()` and `view()` type-hinted a non-nullable `User`, so Laravel denied guests before the method body ran despite the "anyone can see" docblocks — the user is now nullable; the class docblock also no longer claims only the author may create a poem (`create()` allows any logged-in user)
+- Removed `strip_tags()` from the `excerpt` and `word_count` accessors: poem bodies are plain text (rendered escaped, edited in a plain textarea), so it only deleted literal angle-bracket text such as `<3` from card excerpts and undercounted words
+- Typed `User::poems()` as `HasMany`, mirroring `Poem::user()`'s `BelongsTo` return type
+- Re-verified: `routes/web.php` still holds 17 `Route::` declarations, the 10 Blade views, 9 `app/` PHP files, 3 migrations and 10 config files still match the README, `composer.json` still pins Laravel 12 on PHP 8.2 with PHPUnit 11.5.3, and the suite is still only the two scaffold `ExampleTest`s plus the shared `TestCase.php`; no repo-relevant work shipped since 2026-12-08, so no user-facing change today beyond the fixes above. Note: today's push will trigger another Vercel deploy attempt; the result still needs checking with Saurav's Vercel access, and there is still no live site.
+
 ## 2026-12-08
 - Fixed the stale comment in the `Poem` model's `updating` hook: it said the slug regenerates "if the slug wasn't manually changed", implying a manual slug change is possible — there is no such option (no slug field in the edit form, `PoemUpdateRequest` does not accept one, as the README established 2026-12-07); the comment now says what the code checks, that no slug was set in the same update
 - Removed the unused `HasFactory` trait from `Poem`: there is no `PoemFactory` (`database/factories` holds only `UserFactory.php`) and nothing calls `Poem::factory()`, so the trait was dead weight; the README already documents "no poem factory"
