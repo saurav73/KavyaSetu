@@ -21,6 +21,19 @@ class PoemUpdateRequest extends FormRequest
     }
 
     /**
+     * An unchecked checkbox sends no field at all, so without this the
+     * validated input would omit is_published and update() would leave a
+     * published poem published — unpublishing via the edit form could
+     * never work. Normalise the absent field to false.
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'is_published' => $this->boolean('is_published'),
+        ]);
+    }
+
+    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array|string>
