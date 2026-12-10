@@ -148,7 +148,11 @@ class Poem extends Model
      */
     public function getWordCountAttribute(): int
     {
-        return str_word_count($this->body);
+        // str_word_count() only recognises ASCII letters, so a poem in
+        // Devanagari (or any non-Latin script) counted as 0 words and its
+        // reading time was always the 1-minute floor. Count whitespace-
+        // separated tokens instead, which works for any script.
+        return preg_match_all('/\S+/u', $this->body) ?: 0;
     }
 
     /**
