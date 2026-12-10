@@ -70,7 +70,10 @@ class Poem extends Model
      */
     protected static function generateUniqueSlug(string $title, ?int $exceptId = null): string
     {
-        $base = Str::slug($title);
+        // Cap the base at 248 chars: the slug column is a 255-char string
+        // and the collision suffix below adds 7 more ("-xxxxxx"), so a
+        // near-255-char title slug could overflow the column on insert.
+        $base = rtrim(Str::limit(Str::slug($title), 248, ''), '-');
 
         // A title made only of symbols (or with no ASCII transliteration)
         // slugifies to an empty string, which would break slug-based URLs —
@@ -84,6 +87,10 @@ class Poem extends Model
 
         $attempts = 0;
         while (
+            // "create" is reserved: GET /poems/create (the write form) is
+            // registered before GET /poems/{poem:slug}, so a poem slugged
+            // "create" could never be opened. Treat it as taken.
+            $slug === 'create' ||
             // withTrashed: the slug column has a unique index, so a slug held
             // by a soft-deleted poem still blocks reuse at the database level
             // even though the default query scope hides trashed rows.
