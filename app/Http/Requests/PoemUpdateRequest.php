@@ -43,7 +43,10 @@ class PoemUpdateRequest extends FormRequest
         return [
             'title' => 'required|string|max:255',
             'body' => 'required|string|min:10',
-            'is_published' => 'nullable|boolean',
+            // prepareForValidation() always merges a boolean for this field
+            // (false when the checkbox is unchecked), so it is never absent
+            // or null here — plain `boolean` is the whole rule.
+            'is_published' => 'boolean',
         ];
     }
 
