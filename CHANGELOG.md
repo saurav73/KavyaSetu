@@ -1,5 +1,10 @@
 # KavyaSetu Changelog
 
+## 2026-12-11
+- Dropped the dead `nullable` from the `is_published` rule in `PoemUpdateRequest`: `prepareForValidation()` always merges a boolean for the field (false when the checkbox is unchecked), so it is never absent or null by the time validation runs — plain `boolean` is the whole rule
+- Collapsed a double blank line inside `Poem::generateUniqueSlug()` (pint hygiene, no code change)
+- Re-verified: `routes/web.php` still holds 17 `Route::` declarations (15 registrations: 9 GET, 4 POST, 1 PUT, 1 DELETE, inside 2 middleware groups) with 13 named routes, the feed still uses `simplePaginate(12)` and My poems `simplePaginate(10)`, the 10 Blade views, 9 `app/` PHP files, 3 migrations and 10 config files still match the README, `composer.json` still pins Laravel 12 on PHP 8.2 with PHPUnit 11.5.3, and the suite is still only the two scaffold `ExampleTest`s plus the shared `TestCase.php`; no repo-relevant work shipped since 2026-12-10, so no user-facing change today beyond the fixes above. Note: today's push will trigger another Vercel deploy attempt; the result still needs checking with Saurav's Vercel access, and there is still no live site (dead since Feb 2026 per the README status note).
+
 ## 2026-12-10
 - Fixed unpublishing being impossible: an unchecked "Publish this poem" checkbox sends no field, so `PoemUpdateRequest` validated input omitted `is_published` and `update()` left a published poem published — the request now normalises the absent field to `false` in `prepareForValidation()`, matching the publish/unpublish behaviour `AUTHENTICATION_GUIDE.md` already documented
 - Fixed generated slugs that could not be opened or stored: a poem titled "Create" got the slug `create`, but `GET /poems/create` (the write form) is registered before `GET /poems/{poem:slug}`, so it could never be viewed — `create` is now treated as taken; the slug base is also capped at 248 chars so the 7-char collision suffix cannot overflow the 255-char `slug` column for near-maximum-length titles
