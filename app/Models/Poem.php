@@ -84,7 +84,6 @@ class Poem extends Model
 
         $slug = $base;
 
-
         $attempts = 0;
         while (
             // "create" is reserved: GET /poems/create (the write form) is
