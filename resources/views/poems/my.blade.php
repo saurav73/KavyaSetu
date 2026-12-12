@@ -49,7 +49,7 @@
                         <img 
                             src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}" 
                             class="w-10 h-10 rounded-full"
-                            alt="avatar">
+                            alt="">
 
                         <div>
                             <p class="font-semibold text-gray-900">
@@ -66,9 +66,12 @@
 
                     <!-- 3 Dot Menu -->
                     <div class="relative">
-                        <button onclick="toggleMenu({{ $poem->id }})"
+                        <button type="button" onclick="toggleMenu({{ $poem->id }})"
+                            id="menu-button-{{ $poem->id }}"
+                            aria-label="Poem actions" aria-haspopup="true" aria-expanded="false"
+                            aria-controls="menu-{{ $poem->id }}"
                             class="p-2 rounded-full hover:bg-gray-100">
-                            <svg class="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                            <svg class="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                                 <path d="M6 10a2 2 0 110-4 2 2 0 010 4zm4 0a2 2 0 110-4 2 2 0 010 4zm4 0a2 2 0 110-4 2 2 0 010 4z"/>
                             </svg>
                         </button>
@@ -136,17 +139,24 @@
     function toggleMenu(id) {
         const menu = document.getElementById('menu-' + id);
 
-        document.querySelectorAll('[id^="menu-"]').forEach(el => {
-            if (el !== menu) el.classList.add('hidden');
+        document.querySelectorAll('[id^="menu-"]:not([id^="menu-button-"])').forEach(el => {
+            if (el !== menu) {
+                el.classList.add('hidden');
+                document.getElementById('menu-button-' + el.id.slice(5))
+                    .setAttribute('aria-expanded', 'false');
+            }
         });
 
-        menu.classList.toggle('hidden');
+        const expanded = menu.classList.toggle('hidden') === false;
+        document.getElementById('menu-button-' + id).setAttribute('aria-expanded', expanded);
     }
 
     document.addEventListener('click', function(e) {
         if (!e.target.closest('.relative')) {
-            document.querySelectorAll('[id^="menu-"]').forEach(el => {
+            document.querySelectorAll('[id^="menu-"]:not([id^="menu-button-"])').forEach(el => {
                 el.classList.add('hidden');
+                document.getElementById('menu-button-' + el.id.slice(5))
+                    .setAttribute('aria-expanded', 'false');
             });
         }
     });
