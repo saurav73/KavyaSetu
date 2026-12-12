@@ -1,5 +1,10 @@
 # KavyaSetu Changelog
 
+## 2026-12-12
+- a11y: the layout's user-dropdown and mobile-menu buttons had no accessible name (mobile) or expanded state; both now carry `aria-haspopup`/`aria-expanded`/`aria-controls` (mobile also an `aria-label`), the toggle scripts keep `aria-expanded` in sync including the outside-click close, and the decorative chevron/hamburger icons are `aria-hidden`
+- a11y: the My Poems per-poem action (three-dot) buttons were unlabelled icon buttons; they now have an `aria-label`, `aria-haspopup`, `aria-expanded`, and `aria-controls` kept in sync by `toggleMenu()` and the outside-click handler (the menu selector now excludes the new `menu-button-*` ids so it cannot hide the buttons themselves), and the avatar image next to the author's name is marked decorative (`alt=""`) instead of announcing "avatar"
+- Forms now mirror the server validation limits in the browser: poem create/edit title inputs cap at `maxlength="255"` and body textareas require `minlength="10"` (matching `PoemStoreRequest`/`PoemUpdateRequest`), and both register password fields require `minlength="8"` (matching `AuthController::register`), so those mistakes are caught before submit instead of after a round trip; server rules unchanged
+
 ## 2026-12-11
 - Dropped the dead `nullable` from the `is_published` rule in `PoemUpdateRequest`: `prepareForValidation()` always merges a boolean for the field (false when the checkbox is unchecked), so it is never absent or null by the time validation runs — plain `boolean` is the whole rule
 - Collapsed a double blank line inside `Poem::generateUniqueSlug()` (pint hygiene, no code change)
