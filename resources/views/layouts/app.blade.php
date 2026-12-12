@@ -62,10 +62,11 @@
                     @else
                         <!-- User Dropdown -->
                         <div class="relative">
-                            <button onclick="toggleUserMenu()"
+                            <button type="button" id="userMenuButton" onclick="toggleUserMenu()"
+                                aria-haspopup="true" aria-expanded="false" aria-controls="userMenu"
                                 class="flex items-center space-x-2 focus:outline-none hover:text-indigo-700 transition">
                                 <span class="font-medium">{{ auth()->user()->name }}</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                           d="M19 9l-7 7-7-7" />
                                 </svg>
@@ -98,9 +99,10 @@
                     @endguest
 
                     <!-- Mobile Menu Button -->
-                    <button onclick="toggleMobileMenu()"
+                    <button type="button" id="mobileMenuButton" onclick="toggleMobileMenu()"
+                        aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu"
                         class="md:hidden p-2 rounded-lg hover:bg-gray-100">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                   d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
@@ -152,18 +154,25 @@
     <!-- Scripts -->
     <script>
         function toggleUserMenu() {
-            document.getElementById('userMenu').classList.toggle('hidden');
+            const menu = document.getElementById('userMenu');
+            const expanded = menu.classList.toggle('hidden') === false;
+            document.getElementById('userMenuButton').setAttribute('aria-expanded', expanded);
         }
 
         function toggleMobileMenu() {
-            document.getElementById('mobileMenu').classList.toggle('hidden');
+            const menu = document.getElementById('mobileMenu');
+            const expanded = menu.classList.toggle('hidden') === false;
+            document.getElementById('mobileMenuButton').setAttribute('aria-expanded', expanded);
         }
 
         // Close dropdown when clicking outside
         document.addEventListener('click', function(e) {
             const userMenu = document.getElementById('userMenu');
             if (!e.target.closest('.relative')) {
-                if(userMenu) userMenu.classList.add('hidden');
+                if (userMenu) {
+                    userMenu.classList.add('hidden');
+                    document.getElementById('userMenuButton').setAttribute('aria-expanded', 'false');
+                }
             }
         });
     </script>
