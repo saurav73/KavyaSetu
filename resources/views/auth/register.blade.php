@@ -47,7 +47,7 @@
                 <div>
                     <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
                     <div class="mt-1">
-                        <input id="password" name="password" type="password" autocomplete="new-password" required
+                        <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required
                                class="appearance-none block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                     </div>
                     @error('password')
@@ -59,7 +59,7 @@
                 <div>
                     <label for="password_confirmation" class="block text-sm font-medium text-gray-700">Confirm password</label>
                     <div class="mt-1">
-                        <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required
+                        <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required
                                class="appearance-none block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                     </div>
                 </div>

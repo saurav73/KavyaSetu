@@ -30,6 +30,7 @@
                 name="title" 
                 value="{{ old('title') }}"
                 placeholder="Give your poem a beautiful title"
+                maxlength="255"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 required>
         </div>
@@ -41,6 +42,7 @@
                 name="body" 
                 rows="15"
                 placeholder="Pour your soul into your poem..."
+                minlength="10"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-serif text-base"
                 required>{{ old('body') }}</textarea>
         </div>
