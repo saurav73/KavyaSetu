@@ -21,7 +21,7 @@
                 <div>
                     <label for="name" class="block text-sm font-medium text-gray-700">Full name</label>
                     <div class="mt-1">
-                        <input id="name" name="name" type="text" autocomplete="name" required
+                        <input id="name" name="name" type="text" autocomplete="name" maxlength="255" required
                                class="appearance-none block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                                value="{{ old('name') }}">
                     </div>
@@ -34,7 +34,7 @@
                 <div>
                     <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
                     <div class="mt-1">
-                        <input id="email" name="email" type="email" autocomplete="email" required
+                        <input id="email" name="email" type="email" autocomplete="email" maxlength="255" required
                                class="appearance-none block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                                value="{{ old('email') }}">
                     </div>
