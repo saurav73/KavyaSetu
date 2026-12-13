@@ -6,9 +6,9 @@
     <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 py-12 px-4 sm:px-6 lg:px-8">
         <div class="max-w-md w-full space-y-8 bg-white p-10 rounded-2xl shadow-xl border border-gray-100">
             <div class="text-center">
-                <h2 class="mt-6 text-3xl font-serif font-bold text-gray-900">
+                <h1 class="mt-6 text-3xl font-serif font-bold text-gray-900">
                     Begin your poetic journey
-                </h2>
+                </h1>
                 <p class="mt-2 text-sm text-gray-600">
                     Create your account and start sharing
                 </p>

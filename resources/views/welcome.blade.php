@@ -40,15 +40,15 @@
     <div class="py-16 bg-white">
         <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
             <div>
-                <div class="text-2xl font-bold text-indigo-600 mb-2">Publish your poems</div>
+                <h2 class="text-2xl font-bold text-indigo-600 mb-2">Publish your poems</h2>
                 <p class="text-gray-600">Share original work with the world, one verse at a time.</p>
             </div>
             <div>
-                <div class="text-2xl font-bold text-indigo-600 mb-2">Drafts stay private</div>
+                <h2 class="text-2xl font-bold text-indigo-600 mb-2">Drafts stay private</h2>
                 <p class="text-gray-600">Unfinished poems are visible only to you until you publish them.</p>
             </div>
             <div>
-                <div class="text-2xl font-bold text-indigo-600 mb-2">Discover new voices</div>
+                <h2 class="text-2xl font-bold text-indigo-600 mb-2">Discover new voices</h2>
                 <p class="text-gray-600">Browse the public feed and read what other poets are writing.</p>
             </div>
         </div>
