@@ -9,7 +9,7 @@
     </div>
 
     @if ($errors->any())
-        <div class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg mb-6">
+        <div role="alert" class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg mb-6">
             <ul class="list-disc list-inside space-y-1">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
