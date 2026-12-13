@@ -1,5 +1,10 @@
 # KavyaSetu Changelog
 
+## 2026-12-13
+- Register form now mirrors the remaining server limits: name and email inputs cap at `maxlength="255"` (matching `AuthController::register`'s `max:255` rules, which the 2026-12-12 password/poem mirroring missed), so over-long values are caught in the browser; server rules unchanged
+- a11y: login and register pages had no `h1` (their page heading was an `h2`), and the welcome page's three feature titles were plain `div`s under its `h1`; the auth headings are now `h1` and the feature titles are `h2`, with classes unchanged so nothing looks different
+- a11y: success flash banners (feed, poem page, My Poems) now carry `role="status"` and the poem create/edit validation summaries carry `role="alert"`, so screen readers announce them instead of leaving them as silent coloured boxes
+- `.env.example` now documents the optional `AWS_URL` and `AWS_ENDPOINT` variables (commented out, names only): the s3 disk in `config/filesystems.php` reads both, but nothing in the example file hinted they exist for S3-compatible endpoints or a CDN URL
 ## 2026-12-12
 - a11y: the layout's user-dropdown and mobile-menu buttons had no accessible name (mobile) or expanded state; both now carry `aria-haspopup`/`aria-expanded`/`aria-controls` (mobile also an `aria-label`), the toggle scripts keep `aria-expanded` in sync including the outside-click close, and the decorative chevron/hamburger icons are `aria-hidden`
 - a11y: the My Poems per-poem action (three-dot) buttons were unlabelled icon buttons; they now have an `aria-label`, `aria-haspopup`, `aria-expanded`, and `aria-controls` kept in sync by `toggleMenu()` and the outside-click handler (the menu selector now excludes the new `menu-button-*` ids so it cannot hide the buttons themselves), and the avatar image next to the author's name is marked decorative (`alt=""`) instead of announcing "avatar"
