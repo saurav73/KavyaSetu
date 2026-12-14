@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-14
+- a11y: auth field errors were plain red text under each input with no programmatic link, so screen readers never tied them to the field; login (email, password) and register (name, email, password) inputs now get `aria-invalid="true"` and `aria-describedby` pointing at the error paragraph's new `id` whenever that field has an error
+- Login email is now capped at 255 chars on both sides: the form input gets `maxlength="255"` and `AuthController::login` validates `string|max:255`, mirroring the register rule and the `users.email` column instead of accepting arbitrarily long input only to fail the credential check
+- `.env.example` now documents the optional session cookie hardening variables read by `config/session.php` (commented out): `SESSION_SECURE_COOKIE` (set `true` behind HTTPS), `SESSION_HTTP_ONLY`, `SESSION_SAME_SITE`, and `SESSION_EXPIRE_ON_CLOSE`, with their defaults
+- a11y: the layout had no skip link, so keyboard users tabbed through the whole nav on every page; a visually-hidden "Skip to content" link is now the first tab stop and jumps to `<main id="main-content">`, appearing only on focus
+
 ## 2026-12-13
 - Register form now mirrors the remaining server limits: name and email inputs cap at `maxlength="255"` (matching `AuthController::register`'s `max:255` rules, which the 2026-12-12 password/poem mirroring missed), so over-long values are caught in the browser; server rules unchanged
 - a11y: login and register pages had no `h1` (their page heading was an `h2`), and the welcome page's three feature titles were plain `div`s under its `h1`; the auth headings are now `h1` and the feature titles are `h2`, with classes unchanged so nothing looks different
