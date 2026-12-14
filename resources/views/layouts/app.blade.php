@@ -14,6 +14,12 @@
 
 <body class="bg-gray-50 text-gray-900 antialiased min-h-screen flex flex-col font-[Inter]">
 
+    <!-- Skip link: first tab stop, lets keyboard users jump past the nav -->
+    <a href="#main-content"
+       class="sr-only focus:not-sr-only focus:block focus:px-4 focus:py-2 focus:bg-indigo-600 focus:text-white focus:font-medium">
+        Skip to content
+    </a>
+
     <!-- NAVIGATION -->
     <header class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -135,7 +141,7 @@
     </header>
 
     <!-- MAIN -->
-    <main class="flex-grow">
+    <main id="main-content" class="flex-grow">
         @yield('content')
     </main>
 
