@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-15
+- Security: the login and register POSTs had no rate limit, allowing unlimited credential guessing / account spam from one IP; they now carry `throttle:10,1` and `throttle:5,1` middleware in `routes/web.php`, documented in `AUTHENTICATION_GUIDE.md`
+- a11y: poem create/edit forms only showed a validation summary, with no per-field error text tied to the input; title and body now get `aria-invalid`/`aria-describedby` plus an id'd error paragraph when they fail, matching the auth forms
+- a11y: the layout nav gave no indication of the current page to assistive tech; Discover/Write/My Poems links (desktop and mobile) now carry `aria-current="page"` on their routes (Discover also on poem detail pages)
+- Verified by grep/directive-balance checks only: no PHP runtime on this machine, so `php artisan test`/Blade compilation could not be run
+
 ## 2026-12-14
 - a11y: auth field errors were plain red text under each input with no programmatic link, so screen readers never tied them to the field; login (email, password) and register (name, email, password) inputs now get `aria-invalid="true"` and `aria-describedby` pointing at the error paragraph's new `id` whenever that field has an error
 - Login email is now capped at 255 chars on both sides: the form input gets `maxlength="255"` and `AuthController::login` validates `string|max:255`, mirroring the register rule and the `users.email` column instead of accepting arbitrarily long input only to fail the credential check
