@@ -34,18 +34,18 @@
                 <!-- Desktop Nav -->
                 <nav class="hidden md:flex items-center space-x-8">
 
-                    <a href="{{ route('poems.index') }}"
+                    <a href="{{ route('poems.index') }}" @if(request()->routeIs('poems.index', 'poems.show')) aria-current="page" @endif
                        class="hover:text-indigo-700 transition font-medium">
                         Discover
                     </a>
 
                     @auth
-                        <a href="{{ route('poems.create') }}"
+                        <a href="{{ route('poems.create') }}" @if(request()->routeIs('poems.create')) aria-current="page" @endif
                            class="hover:text-indigo-700 transition font-medium">
                             Write
                         </a>
 
-                        <a href="{{ route('poems.my') }}"
+                        <a href="{{ route('poems.my') }}" @if(request()->routeIs('poems.my')) aria-current="page" @endif
                            class="hover:text-indigo-700 transition font-medium">
                             My Poems
                         </a>
@@ -121,18 +121,18 @@
         <div id="mobileMenu"
              class="hidden md:hidden bg-white border-t border-gray-200 px-4 py-4 space-y-3">
 
-            <a href="{{ route('poems.index') }}"
+            <a href="{{ route('poems.index') }}" @if(request()->routeIs('poems.index', 'poems.show')) aria-current="page" @endif
                class="block hover:text-indigo-700">
                 Discover
             </a>
 
             @auth
-                <a href="{{ route('poems.create') }}"
+                <a href="{{ route('poems.create') }}" @if(request()->routeIs('poems.create')) aria-current="page" @endif
                    class="block hover:text-indigo-700">
                     Write
                 </a>
 
-                <a href="{{ route('poems.my') }}"
+                <a href="{{ route('poems.my') }}" @if(request()->routeIs('poems.my')) aria-current="page" @endif
                    class="block hover:text-indigo-700">
                     My Poems
                 </a>
