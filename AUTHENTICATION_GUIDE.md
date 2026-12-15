@@ -43,6 +43,9 @@ How user authentication works in the KavyaSetu poem sharing app.
 - The login form has a "Remember me" checkbox; checked logins persist across
   browser restarts via Laravel's remember-me cookie.
 - Login regenerates the session ID, logout invalidates the session and its CSRF token.
+- The login and register POSTs are rate-limited per IP (`throttle:10,1` and
+  `throttle:5,1` in `routes/web.php`), so credential guessing and account
+  spam from one address are capped instead of unlimited.
 - There is no password-reset flow: no `password.request` route exists, so the
   "Forgot your password?" link on the login form never renders (it is guarded
   by `Route::has('password.request')`) and a forgotten password has no
