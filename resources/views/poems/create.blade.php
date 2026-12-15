@@ -31,8 +31,12 @@
                 value="{{ old('title') }}"
                 placeholder="Give your poem a beautiful title"
                 maxlength="255"
+                @error('title') aria-invalid="true" aria-describedby="title-error" @enderror
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 required>
+            @error('title')
+                <p id="title-error" class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            @enderror
         </div>
 
         <div class="mb-8">
@@ -43,8 +47,12 @@
                 rows="15"
                 placeholder="Pour your soul into your poem..."
                 minlength="10"
+                @error('body') aria-invalid="true" aria-describedby="body-error" @enderror
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-serif text-base"
                 required>{{ old('body') }}</textarea>
+            @error('body')
+                <p id="body-error" class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            @enderror
         </div>
 
         <div class="flex gap-4">
