@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-16
+- Security: poem creation (`POST /poems`) had no rate limit even after login/register were throttled on 2026-12-15, so a scripted account could spam poems unbounded; it now carries `throttle:20,1` middleware in `routes/web.php`
+- a11y: the plus icon beside the "Write New" link on the feed was the only inline SVG in the views without `aria-hidden`, so assistive tech could announce a meaningless graphic next to the text label; it is now marked decorative like the layout and My Poems icons
+- README: the Deployment section opened by claiming the production app is deployed on Vercel, contradicting its own status note that both Vercel addresses return 404 with no live site; it now leads with the no-live-deployment fact
+- Verified by grep/diff checks only: no PHP runtime on this machine, so `php artisan test`/Blade compilation could not be run
+
 ## 2026-12-15
 - Security: the login and register POSTs had no rate limit, allowing unlimited credential guessing / account spam from one IP; they now carry `throttle:10,1` and `throttle:5,1` middleware in `routes/web.php`, documented in `AUTHENTICATION_GUIDE.md`
 - a11y: poem create/edit forms only showed a validation summary, with no per-field error text tied to the input; title and body now get `aria-invalid`/`aria-describedby` plus an id'd error paragraph when they fail, matching the auth forms
