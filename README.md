@@ -36,7 +36,9 @@ Open `http://127.0.0.1:8000`, register an account, and publish your first poem.
 
 ## Deployment
 
-The production app is deployed on Vercel.
+There is currently no live production deployment. Deployment was
+attempted on Vercel, but it is not serving the app (see the status
+note below), so do not treat any Vercel address as a live URL.
 
 > **Status 2026-12-05:** the production deploy failed again on 2026-12-04 for
 > commit `a67cb1c`, after the two failures on 2026-12-03 for `07911df` — and
