@@ -49,7 +49,9 @@ Route::middleware('auth')->group(function () {
 
     // Poem Management Routes (specific routes first)
     Route::get('/poems/create', [PoemController::class, 'create'])->name('poems.create');
-    Route::post('/poems', [PoemController::class, 'store'])->name('poems.store');
+    // Throttled: poem creation is the only authenticated write that creates
+    // new content, so cap it per IP to blunt scripted poem spam.
+    Route::post('/poems', [PoemController::class, 'store'])->name('poems.store')->middleware('throttle:20,1');
 
     Route::get('/poems/{poem:slug}/edit', [PoemController::class, 'edit'])->name('poems.edit');
     Route::put('/poems/{poem:slug}', [PoemController::class, 'update'])->name('poems.update');
