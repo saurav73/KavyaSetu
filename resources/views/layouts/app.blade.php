@@ -171,6 +171,23 @@
             document.getElementById('mobileMenuButton').setAttribute('aria-expanded', expanded);
         }
 
+        // Close the menus with Escape, the keyboard equivalent of the
+        // outside click below (previously only a mouse click could close
+        // them once opened).
+        document.addEventListener('keydown', function(e) {
+            if (e.key !== 'Escape') return;
+            const userMenu = document.getElementById('userMenu');
+            if (userMenu && !userMenu.classList.contains('hidden')) {
+                userMenu.classList.add('hidden');
+                document.getElementById('userMenuButton').setAttribute('aria-expanded', 'false');
+            }
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+                document.getElementById('mobileMenuButton').setAttribute('aria-expanded', 'false');
+            }
+        });
+
         // Close dropdown when clicking outside
         document.addEventListener('click', function(e) {
             const userMenu = document.getElementById('userMenu');

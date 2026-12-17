@@ -151,6 +151,16 @@
         document.getElementById('menu-button-' + id).setAttribute('aria-expanded', expanded);
     }
 
+    // Escape closes any open poem-actions menu, like clicking outside does.
+    document.addEventListener('keydown', function(e) {
+        if (e.key !== 'Escape') return;
+        document.querySelectorAll('[id^="menu-"]:not([id^="menu-button-"])').forEach(el => {
+            el.classList.add('hidden');
+            document.getElementById('menu-button-' + el.id.slice(5))
+                .setAttribute('aria-expanded', 'false');
+        });
+    });
+
     document.addEventListener('click', function(e) {
         if (!e.target.closest('.relative')) {
             document.querySelectorAll('[id^="menu-"]:not([id^="menu-button-"])').forEach(el => {
