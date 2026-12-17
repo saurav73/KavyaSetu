@@ -61,7 +61,7 @@
                     type="checkbox" 
                     name="is_published" 
                     value="1"
-                    @checked(old('is_published', $poem->is_published))
+                    @checked(session()->hasOldInput() ? old('is_published') : $poem->is_published)
                     class="rounded border-gray-300 text-indigo-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                 <span class="ml-2 text-sm text-gray-700">Publish this poem</span>
             </label>
