@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-17
+- Fixed the edit form silently re-checking "Publish this poem" after a validation error: an unchecked checkbox sends no field, so `old('is_published', $poem->is_published)` fell back to the stored state; when old input exists it is now trusted (absent means unchecked), with the stored value only used on a fresh page load
+- a11y: the user dropdown, mobile menu, and My Poems poem-action menus could only be closed by clicking outside them; Escape now closes each and resets `aria-expanded`, mirroring the outside-click handlers
+- Added a meta description (site-wide default in the layout, the poem's excerpt on poem pages, whitespace squashed to one line) — no page had one before — and escaped the user-written poem title/excerpt with `e()` before they enter `<head>`, since inline `@section` content is yielded raw and a markup-bearing title was previously emitted unescaped inside `<title>`
+- Verified by grep/diff checks and a node syntax check of the edited inline scripts only: no PHP runtime on this machine, so `php artisan test`/Blade compilation could not be run
+
 ## 2026-12-16
 - Security: poem creation (`POST /poems`) had no rate limit even after login/register were throttled on 2026-12-15, so a scripted account could spam poems unbounded; it now carries `throttle:20,1` middleware in `routes/web.php`
 - a11y: the plus icon beside the "Write New" link on the feed was the only inline SVG in the views without `aria-hidden`, so assistive tech could announce a meaningless graphic next to the text label; it is now marked decorative like the layout and My Poems icons
