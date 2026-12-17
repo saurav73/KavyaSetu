@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="@yield('meta_description', 'KavyaSetu — a gentle space for poets to publish original work, keep drafts private, and discover poems from other voices.')">
     <title>@yield('title', 'KavyaSetu')</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])

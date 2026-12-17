@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $poem->title)
+@section('title', e($poem->title))
+@section('meta_description', e(\Illuminate\Support\Str::squash($poem->excerpt)))
 
 @section('content')
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
