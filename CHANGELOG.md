@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-18
+- Login password validation now requires a string (`required|string` in `AuthController::login`): register and the login email rule already did, but the bare `required` let a crafted `password[]=` array pass validation and reach `Auth::attempt()` where a string is expected
+- A ticked "Remember me" no longer resets after a failed login: the failure redirect flashed only the email (`onlyInput('email')`) and the checkbox never read old input, so the retry silently signed in without remember-me; `remember` is now flashed and the checkbox repopulates via `@checked(old('remember'))`
+- a11y: the poem page's created/edited dates and the My Poems relative date are now `<time datetime>` elements with ISO 8601 values, matching the feed card; they were plain text, so assistive tech and parsers had no machine-readable date (visible text unchanged)
+- Verified by grep/diff checks only: no PHP runtime on this machine, so `php artisan test`/Blade compilation could not be run
+
 ## 2026-12-17
 - Fixed the edit form silently re-checking "Publish this poem" after a validation error: an unchecked checkbox sends no field, so `old('is_published', $poem->is_published)` fell back to the stored state; when old input exists it is now trusted (absent means unchecked), with the stored value only used on a fresh page load
 - a11y: the user dropdown, mobile menu, and My Poems poem-action menus could only be closed by clicking outside them; Escape now closes each and resets `aria-expanded`, mirroring the outside-click handlers
