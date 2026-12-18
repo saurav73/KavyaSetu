@@ -58,7 +58,10 @@ class AuthController extends Controller
     {
         $request->validate([
             'email' => 'required|string|email|max:255',
-            'password' => 'required',
+            // string: register already requires it, but login only said
+            // required, so a crafted password[]= array passed validation
+            // and reached Auth::attempt() where a string is expected.
+            'password' => 'required|string',
         ]);
 
         $credentials = $request->only('email', 'password');
