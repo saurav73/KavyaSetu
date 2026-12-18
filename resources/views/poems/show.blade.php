@@ -21,9 +21,9 @@
                 <div>
                     <p class="font-medium text-gray-900">{{ $poem->user->name }}</p>
                     <p class="text-sm text-gray-500">
-                        {{ $poem->created_at->format('F j, Y') }}
+                        <time datetime="{{ $poem->created_at->toIso8601String() }}">{{ $poem->created_at->format('F j, Y') }}</time>
                         @if ($poem->created_at->ne($poem->updated_at))
-                            <span class="ml-2">(edited {{ $poem->updated_at->format('F j, Y') }})</span>
+                            <span class="ml-2">(edited <time datetime="{{ $poem->updated_at->toIso8601String() }}">{{ $poem->updated_at->format('F j, Y') }}</time>)</span>
                         @endif
                     </p>
                 </div>

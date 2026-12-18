@@ -56,7 +56,7 @@
                                 {{ auth()->user()->name }}
                             </p>
                             <p class="text-xs text-gray-500">
-                                {{ $poem->created_at->diffForHumans() }}
+                                <time datetime="{{ $poem->created_at->toIso8601String() }}">{{ $poem->created_at->diffForHumans() }}</time>
                                 • {{ $poem->reading_time }} min read
                             </p>
                         </div>
