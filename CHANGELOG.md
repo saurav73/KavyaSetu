@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-19
+- Registration password is now capped at 255 characters (`max:255` in `AuthController::register`, mirrored by `maxlength="255"` on both register password fields): name and email were already capped, but the password had no upper bound, so an arbitrarily long value reached the hasher. Login deliberately stays uncapped so an account created before this limit with a longer password can still sign in
+- a11y: every My Poems action (three-dot) button announced the identical "Poem actions", so a screen-reader user could not tell which poem a menu belonged to; the label now reads "Actions for <poem title>"
+- a11y: closing the user, mobile, or poem-action menus with Escape left focus inside the now-hidden menu, dropping it to `<body>`; when focus was inside a closing menu it now returns to that menu's button, and focus elsewhere is untouched
+- Verified by grep/diff checks and a node syntax check of the edited inline scripts only: no PHP runtime on this machine, so `php artisan test`/Blade compilation could not be run
+
 ## 2026-12-18
 - Login password validation now requires a string (`required|string` in `AuthController::login`): register and the login email rule already did, but the bare `required` let a crafted `password[]=` array pass validation and reach `Auth::attempt()` where a string is expected
 - A ticked "Remember me" no longer resets after a failed login: the failure redirect flashed only the email (`onlyInput('email')`) and the checkbox never read old input, so the retry silently signed in without remember-me; `remember` is now flashed and the checkbox repopulates via `@checked(old('remember'))`
