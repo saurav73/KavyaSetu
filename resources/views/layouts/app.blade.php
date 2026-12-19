@@ -174,18 +174,25 @@
 
         // Close the menus with Escape, the keyboard equivalent of the
         // outside click below (previously only a mouse click could close
-        // them once opened).
+        // them once opened). If focus was inside a menu, hiding it would
+        // drop focus to <body>, so hand it back to that menu's button.
         document.addEventListener('keydown', function(e) {
             if (e.key !== 'Escape') return;
             const userMenu = document.getElementById('userMenu');
             if (userMenu && !userMenu.classList.contains('hidden')) {
+                const refocus = userMenu.contains(document.activeElement);
                 userMenu.classList.add('hidden');
-                document.getElementById('userMenuButton').setAttribute('aria-expanded', 'false');
+                const button = document.getElementById('userMenuButton');
+                button.setAttribute('aria-expanded', 'false');
+                if (refocus) button.focus();
             }
             const mobileMenu = document.getElementById('mobileMenu');
             if (!mobileMenu.classList.contains('hidden')) {
+                const refocus = mobileMenu.contains(document.activeElement);
                 mobileMenu.classList.add('hidden');
-                document.getElementById('mobileMenuButton').setAttribute('aria-expanded', 'false');
+                const button = document.getElementById('mobileMenuButton');
+                button.setAttribute('aria-expanded', 'false');
+                if (refocus) button.focus();
             }
         });
 

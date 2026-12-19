@@ -151,13 +151,18 @@
         document.getElementById('menu-button-' + id).setAttribute('aria-expanded', expanded);
     }
 
-    // Escape closes any open poem-actions menu, like clicking outside does.
+    // Escape closes any open poem-actions menu, like clicking outside
+    // does. If focus was inside the menu, hiding it would drop focus to
+    // <body>, so hand it back to that menu's button.
     document.addEventListener('keydown', function(e) {
         if (e.key !== 'Escape') return;
         document.querySelectorAll('[id^="menu-"]:not([id^="menu-button-"])').forEach(el => {
+            const refocus = !el.classList.contains('hidden')
+                && el.contains(document.activeElement);
             el.classList.add('hidden');
-            document.getElementById('menu-button-' + el.id.slice(5))
-                .setAttribute('aria-expanded', 'false');
+            const button = document.getElementById('menu-button-' + el.id.slice(5));
+            button.setAttribute('aria-expanded', 'false');
+            if (refocus) button.focus();
         });
     });
 
