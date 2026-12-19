@@ -29,7 +29,11 @@ class AuthController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
+            // max:255 bounds the input handed to the hasher; every other
+            // register field is already capped at 255. Login deliberately
+            // has no cap, so an account created before this limit with a
+            // longer password can still sign in.
+            'password' => 'required|string|min:8|max:255|confirmed',
         ]);
 
         $user = User::create([
