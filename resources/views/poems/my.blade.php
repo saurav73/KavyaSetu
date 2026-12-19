@@ -68,7 +68,7 @@
                     <div class="relative">
                         <button type="button" onclick="toggleMenu({{ $poem->id }})"
                             id="menu-button-{{ $poem->id }}"
-                            aria-label="Poem actions" aria-haspopup="true" aria-expanded="false"
+                            aria-label="Actions for {{ $poem->title }}" aria-haspopup="true" aria-expanded="false"
                             aria-controls="menu-{{ $poem->id }}"
                             class="p-2 rounded-full hover:bg-gray-100">
                             <svg class="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
