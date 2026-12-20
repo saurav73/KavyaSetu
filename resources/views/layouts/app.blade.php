@@ -71,7 +71,7 @@
                         <div class="relative">
                             <button type="button" id="userMenuButton" onclick="toggleUserMenu()"
                                 aria-haspopup="true" aria-expanded="false" aria-controls="userMenu"
-                                class="flex items-center space-x-2 focus:outline-none hover:text-indigo-700 transition">
+                                class="flex items-center space-x-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 hover:text-indigo-700 transition">
                                 <span class="font-medium">{{ auth()->user()->name }}</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
