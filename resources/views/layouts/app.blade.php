@@ -196,7 +196,9 @@
             }
         });
 
-        // Close dropdown when clicking outside
+        // Close dropdown when clicking outside. The mobile menu gets the
+        // same treatment: Escape closed it, but an outside click left it
+        // open over the page, unlike the user and poem-action menus.
         document.addEventListener('click', function(e) {
             const userMenu = document.getElementById('userMenu');
             if (!e.target.closest('.relative')) {
@@ -204,6 +206,12 @@
                     userMenu.classList.add('hidden');
                     document.getElementById('userMenuButton').setAttribute('aria-expanded', 'false');
                 }
+            }
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (!mobileMenu.classList.contains('hidden')
+                && !e.target.closest('#mobileMenu, #mobileMenuButton')) {
+                mobileMenu.classList.add('hidden');
+                document.getElementById('mobileMenuButton').setAttribute('aria-expanded', 'false');
             }
         });
     </script>
