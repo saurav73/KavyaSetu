@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-20
+- The mobile menu now closes on an outside click, resetting `aria-expanded`: Escape already closed it and both the user dropdown and the My Poems poem-action menus closed on outside click, but the mobile menu stayed open over the page until its button was tapped again (clicks on the menu or its button are excluded, so toggling still works)
+- Poem body is now capped at 100,000 characters (`max:100000` in `PoemStoreRequest`/`PoemUpdateRequest` with a custom message, mirrored by `maxlength="100000"` on the create/edit textareas): the title was capped at 255 but the `longText` body had no upper bound, so one poem could store megabytes; 100k characters is far beyond any poem
+- a11y: the user menu button removed its focus outline (`focus:outline-none`) with no replacement, so keyboard users tabbing to it saw no focus indicator; it now shows an indigo `focus-visible` ring like the auth form controls
+- Verified by grep/diff checks and a node syntax check of the edited inline script only: no PHP runtime on this machine, so `php artisan test`/Blade compilation could not be run
+
 ## 2026-12-19
 - Registration password is now capped at 255 characters (`max:255` in `AuthController::register`, mirrored by `maxlength="255"` on both register password fields): name and email were already capped, but the password had no upper bound, so an arbitrarily long value reached the hasher. Login deliberately stays uncapped so an account created before this limit with a longer password can still sign in
 - a11y: every My Poems action (three-dot) button announced the identical "Poem actions", so a screen-reader user could not tell which poem a menu belonged to; the label now reads "Actions for <poem title>"
