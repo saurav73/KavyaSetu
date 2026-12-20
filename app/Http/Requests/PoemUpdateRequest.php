@@ -42,7 +42,10 @@ class PoemUpdateRequest extends FormRequest
     {
         return [
             'title' => 'required|string|max:255',
-            'body' => 'required|string|min:10',
+            // max bounds the longText column input: title is capped at
+            // 255, but body had no upper limit, so a single poem could
+            // store megabytes. 100k characters is far beyond any poem.
+            'body' => 'required|string|min:10|max:100000',
             // prepareForValidation() always merges a boolean for this field
             // (false when the checkbox is unchecked), so it is never absent
             // or null here — plain `boolean` is the whole rule.
@@ -60,6 +63,7 @@ class PoemUpdateRequest extends FormRequest
             'title.max' => 'The title must not exceed 255 characters.',
             'body.required' => 'Please write your poem in the body field.',
             'body.min' => 'Your poem must be at least 10 characters long.',
+            'body.max' => 'Your poem must not exceed 100,000 characters.',
         ];
     }
 }

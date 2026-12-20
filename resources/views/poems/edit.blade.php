@@ -47,6 +47,7 @@
                 rows="15"
                 placeholder="Pour your soul into your poem..."
                 minlength="10"
+                maxlength="100000"
                 @error('body') aria-invalid="true" aria-describedby="body-error" @enderror
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-serif text-base"
                 required>{{ old('body', $poem->body) }}</textarea>
