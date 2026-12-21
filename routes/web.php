@@ -54,8 +54,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/poems', [PoemController::class, 'store'])->name('poems.store')->middleware('throttle:20,1');
 
     Route::get('/poems/{poem:slug}/edit', [PoemController::class, 'edit'])->name('poems.edit');
-    Route::put('/poems/{poem:slug}', [PoemController::class, 'update'])->name('poems.update');
-    Route::delete('/poems/{poem:slug}', [PoemController::class, 'destroy'])->name('poems.destroy');
+    // Throttled like poem creation above: update/delete were the only
+    // authenticated writes with no rate limit, so a scripted account
+    // could churn edits/deletes unbounded.
+    Route::put('/poems/{poem:slug}', [PoemController::class, 'update'])->name('poems.update')->middleware('throttle:20,1');
+    Route::delete('/poems/{poem:slug}', [PoemController::class, 'destroy'])->name('poems.destroy')->middleware('throttle:20,1');
 
     // User Dashboard
     Route::get('/my-poems', [PoemController::class, 'myPoems'])->name('poems.my');

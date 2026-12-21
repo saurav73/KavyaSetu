@@ -45,7 +45,8 @@ How user authentication works in the KavyaSetu poem sharing app.
 - Login regenerates the session ID, logout invalidates the session and its CSRF token.
 - The login and register POSTs are rate-limited per IP (`throttle:10,1` and
   `throttle:5,1` in `routes/web.php`), so credential guessing and account
-  spam from one address are capped instead of unlimited.
+  spam from one address are capped instead of unlimited. Poem writes are
+  capped the same way (`throttle:20,1` on create, update, and delete).
 - There is no password-reset flow: no `password.request` route exists, so the
   "Forgot your password?" link on the login form never renders (it is guarded
   by `Route::has('password.request')`) and a forgotten password has no
