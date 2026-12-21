@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-21
+- Security: poem update (`PUT /poems/{slug}`) and delete (`DELETE /poems/{slug}`) were the only authenticated writes with no rate limit after poem creation was throttled on 2026-12-16, so a scripted account could churn edits/deletes unbounded; both now carry `throttle:20,1` in `routes/web.php`, documented in `AUTHENTICATION_GUIDE.md`
+- a11y: the register confirm-password field had no link to the password error, even though a confirmation mismatch is reported on the `password` field, so a screen-reader user tabbing to Confirm password heard nothing about why it failed; it now gets `aria-invalid`/`aria-describedby` pointing at `password-error` whenever that error exists, like the password field itself
+- a11y: every Edit/Delete control announced only "Edit"/"Delete", so on My Poems a screen-reader user could not tell which poem a menu item acted on; the My Poems menu items and the poem page's Edit/Delete controls now carry `aria-label="Edit <title>"` / `aria-label="Delete <title>"`, matching the poem-action buttons named on 2026-12-19
+- Verified by grep/diff checks only: no PHP runtime on this machine, so `php artisan test`/Blade compilation could not be run
+
 ## 2026-12-20
 - The mobile menu now closes on an outside click, resetting `aria-expanded`: Escape already closed it and both the user dropdown and the My Poems poem-action menus closed on outside click, but the mobile menu stayed open over the page until its button was tapped again (clicks on the menu or its button are excluded, so toggling still works)
 - Poem body is now capped at 100,000 characters (`max:100000` in `PoemStoreRequest`/`PoemUpdateRequest` with a custom message, mirrored by `maxlength="100000"` on the create/edit textareas): the title was capped at 255 but the `longText` body had no upper bound, so one poem could store megabytes; 100k characters is far beyond any poem
