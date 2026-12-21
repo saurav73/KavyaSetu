@@ -33,6 +33,7 @@
                 <div class="flex gap-2">
                     <a 
                         href="{{ route('poems.edit', $poem->slug) }}"
+                        aria-label="Edit {{ $poem->title }}"
                         class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
                         Edit
                     </a>
@@ -45,6 +46,7 @@
                         @method('DELETE')
                         <button 
                             type="submit"
+                            aria-label="Delete {{ $poem->title }}"
                             class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
                             Delete
                         </button>

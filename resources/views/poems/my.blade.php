@@ -81,6 +81,7 @@
                             class="hidden absolute right-0 mt-2 w-32 bg-white border rounded-lg shadow-md z-10">
 
                             <a href="{{ route('poems.edit', $poem->slug) }}"
+                                aria-label="Edit {{ $poem->title }}"
                                 class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                                 Edit
                             </a>
@@ -90,6 +91,7 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit"
+                                    aria-label="Delete {{ $poem->title }}"
                                     onclick="return confirm('Delete this poem?');"
                                     class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
                                     Delete
