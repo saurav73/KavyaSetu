@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-22
+- Security: `PoemPolicy::view()` returned `true` for every poem, so the policy itself granted draft access to anyone and only `PoemController::show`'s 404 hid drafts; any future `authorize('view')` or `@can` check would have exposed them. Published poems stay public, drafts are now author-only in the policy too (the controller 404 is unchanged, so draft existence still is not leaked)
+- Delete confirmations now name the poem ("Delete “<title>”?") on My Poems and the poem page: both dialogs said only "Delete this poem?", so on My Poems a misclick gave no chance to notice the wrong poem was about to be deleted. The title is passed via an escaped `data-title` attribute and read through `dataset`, so quotes in a title cannot break the inline handler
+- A draft poem's page now shows a Draft badge (matching the My Poems colours) with a note that only the author can see it and publishing happens from Edit: it previously looked identical to a published poem's page, with no on-page sign it was still private. Published pages are unchanged
+- Verified by grep/diff and directive/brace-balance checks only: no PHP runtime on this machine, so `php artisan test`/Blade compilation could not be run
+
 ## 2026-12-21
 - Security: poem update (`PUT /poems/{slug}`) and delete (`DELETE /poems/{slug}`) were the only authenticated writes with no rate limit after poem creation was throttled on 2026-12-16, so a scripted account could churn edits/deletes unbounded; both now carry `throttle:20,1` in `routes/web.php`, documented in `AUTHENTICATION_GUIDE.md`
 - a11y: the register confirm-password field had no link to the password error, even though a confirmation mismatch is reported on the `password` field, so a screen-reader user tabbing to Confirm password heard nothing about why it failed; it now gets `aria-invalid`/`aria-describedby` pointing at `password-error` whenever that error exists, like the password field itself
