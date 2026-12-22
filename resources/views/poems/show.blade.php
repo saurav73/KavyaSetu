@@ -15,7 +15,17 @@
     <!-- Poem Header -->
     <div class="mb-8 border-b border-gray-200 pb-8">
         <h1 class="text-4xl font-serif font-bold text-gray-900 mb-4">{{ $poem->title }}</h1>
-        
+
+        {{-- Only the author can reach a draft's page, but nothing on it
+             said so — it looked identical to a published poem, unlike
+             My Poems which badges Draft/Published. --}}
+        @unless ($poem->is_published)
+            <p class="mb-4">
+                <span class="px-3 py-1 rounded-full text-xs bg-yellow-100 text-yellow-700">Draft</span>
+                <span class="ml-2 text-sm text-gray-500">Only you can see this poem. Publish it from Edit to share it.</span>
+            </p>
+        @endunless
+
         <div class="flex items-center justify-between">
             <div class="flex items-center space-x-4">
                 <div>
