@@ -6,10 +6,12 @@ use App\Models\Poem;
 use App\Models\User;
 
 /**
- * Ownership policy for poems: anyone may list or view poems, any
- * logged-in user may create one, but only the author may edit, delete,
- * or restore it. Draft visibility
- * (404 for non-authors) is enforced in the controller, not here.
+ * Ownership policy for poems: anyone may list poems or view a published
+ * poem, any logged-in user may create one, but only the author may view
+ * a draft, edit, delete, or restore it. The controller additionally
+ * returns 404 (not 403) for a draft requested by a non-author, so draft
+ * existence is not leaked; this policy is the defence-in-depth check
+ * behind it.
  */
 class PoemPolicy
 {
@@ -22,11 +24,14 @@ class PoemPolicy
     }
 
     /**
-     * Anyone can view a poem's show page; unpublished poems are hidden by the controller.
+     * Anyone can view a published poem; a draft is author-only. This used
+     * to return true unconditionally, so any future authorize('view')
+     * check (or @can in a view) would have exposed drafts to everyone —
+     * only the controller's 404 stood in the way.
      */
     public function view(?User $user, Poem $poem): bool
     {
-        return true;
+        return $poem->is_published || $user?->id === $poem->user_id;
     }
 
     /**
