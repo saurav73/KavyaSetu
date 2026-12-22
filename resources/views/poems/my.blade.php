@@ -92,7 +92,8 @@
                                 @method('DELETE')
                                 <button type="submit"
                                     aria-label="Delete {{ $poem->title }}"
-                                    onclick="return confirm('Delete this poem?');"
+                                    data-title="{{ $poem->title }}"
+                                    onclick="return confirm('Delete “' + this.dataset.title + '”?');"
                                     class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
                                     Delete
                                 </button>

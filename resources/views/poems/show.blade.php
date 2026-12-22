@@ -37,10 +37,11 @@
                         class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
                         Edit
                     </a>
-                    <form 
-                        method="POST" 
+                    <form
+                        method="POST"
                         action="{{ route('poems.destroy', $poem->slug) }}"
-                        onsubmit="return confirm('Are you sure you want to delete this poem?');"
+                        data-title="{{ $poem->title }}"
+                        onsubmit="return confirm('Are you sure you want to delete “' + this.dataset.title + '”?');"
                         class="inline">
                         @csrf
                         @method('DELETE')
