@@ -44,7 +44,11 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('poems.index')->with('success', 'Registration successful! Welcome to KavyaSetu.');
+        // intended(): if the auth middleware bounced this visitor off a
+        // page like /poems/create before they chose to register, send
+        // them back there instead of always dropping them on the feed.
+        return redirect()->intended(route('poems.index'))
+            ->with('success', 'Registration successful! Welcome to KavyaSetu.');
     }
 
     /**
@@ -73,7 +77,11 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
-            return redirect()->route('poems.my')->with('success', 'Welcome back!');
+            // intended(): the auth middleware stores the page a logged-out
+            // visitor was heading for (e.g. /poems/create); honour it
+            // instead of always landing on My Poems.
+            return redirect()->intended(route('poems.my'))
+                ->with('success', 'Welcome back!');
         }
 
         return back()->withErrors([
