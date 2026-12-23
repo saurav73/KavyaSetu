@@ -6,7 +6,10 @@
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="mb-8">
         <h1 class="text-3xl font-serif font-bold text-gray-900">Write a New Poem</h1>
-        <p class="text-gray-600 mt-2">Share your creativity with the world</p>
+        {{-- New poems always save as private drafts (publishing happens
+             from Edit), so say that here instead of implying this form
+             shares the poem with the world right away. --}}
+        <p class="text-gray-600 mt-2">Saved as a private draft only you can see. Publish it from Edit when it is ready.</p>
     </div>
 
     @if ($errors->any())
@@ -60,7 +63,7 @@
             <button 
                 type="submit" 
                 class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition font-medium">
-                Save Poem
+                Save Draft
             </button>
             <a 
                 href="{{ route('poems.index') }}" 
