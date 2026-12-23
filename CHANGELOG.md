@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-23
+- Login and register now honour the intended destination: the auth middleware stores the page a logged-out visitor was heading for (e.g. `/poems/create`), but login always landed on My Poems and register always on the feed, losing it. Both use `redirect()->intended()` with the previous landing page as fallback, so the no-intended case is unchanged
+- The create form now says a new poem saves as a private draft, published later from Edit, and its button reads "Save Draft": the header ("Share your creativity with the world") and "Save Poem" button implied immediate sharing, but `PoemStoreRequest` accepts no `is_published` field and every new poem is author-only until published
+- The edit page title now names the poem ("Edit: <title>", escaped with `e()` since inline `@section` content is yielded raw into `<head>`): it was the generic "Edit Poem" for every poem, so open edit tabs and history entries could not be told apart, unlike the poem page which already titles itself with the poem
+- Verified by grep/diff and brace-balance checks only: no PHP runtime on this machine, so `php artisan test`/Blade compilation could not be run
+
 ## 2026-12-22
 - Security: `PoemPolicy::view()` returned `true` for every poem, so the policy itself granted draft access to anyone and only `PoemController::show`'s 404 hid drafts; any future `authorize('view')` or `@can` check would have exposed them. Published poems stay public, drafts are now author-only in the policy too (the controller 404 is unchanged, so draft existence still is not leaked)
 - Delete confirmations now name the poem ("Delete “<title>”?") on My Poems and the poem page: both dialogs said only "Delete this poem?", so on My Poems a misclick gave no chance to notice the wrong poem was about to be deleted. The title is passed via an escaped `data-title` attribute and read through `dataset`, so quotes in a title cannot break the inline handler
