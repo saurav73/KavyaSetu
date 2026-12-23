@@ -1,6 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Edit Poem')
+{{-- Name the poem in the tab title like the poem page does, so several
+     open edit tabs (and browser history) can be told apart. e() because
+     inline @section content is yielded raw into <title>. --}}
+@section('title', 'Edit: ' . e($poem->title))
 
 @section('content')
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
