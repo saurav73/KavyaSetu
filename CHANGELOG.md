@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-24
+- The edit form's success message now names the resulting visibility ("Poem updated and published." / "Poem updated and saved as a private draft."): that form is also where a poem is published or unpublished, and the bare "Poem updated." left the author unsure whether the Publish toggle had taken effect
+- a11y: the skip link's target `<main id="main-content">` is now `tabindex="-1"`: a plain `<main>` is not focusable, so in some browsers activating "Skip to content" scrolled without moving keyboard focus past the nav, and the next Tab landed back in the header
+- The empty public feed now offers a next step instead of a dead end: it said "be the first to share yours!" with no link, even though guests cannot write until they register; signed-in poets now get a "Write a Poem" button and guests a "Join to Share Yours" button (the copy also now says "No published poems yet", since drafts never appear in the feed)
+- Verified by grep/diff and Blade directive/comment-balance checks only: no PHP runtime on this machine, so `php artisan test`/Blade compilation could not be run
+
 ## 2026-12-23
 - Login and register now honour the intended destination: the auth middleware stores the page a logged-out visitor was heading for (e.g. `/poems/create`), but login always landed on My Poems and register always on the feed, losing it. Both use `redirect()->intended()` with the previous landing page as fallback, so the no-intended case is unchanged
 - The create form now says a new poem saves as a private draft, published later from Edit, and its button reads "Save Draft": the header ("Share your creativity with the world") and "Save Poem" button implied immediate sharing, but `PoemStoreRequest` accepts no `is_published` field and every new poem is author-only until published
