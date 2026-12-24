@@ -142,7 +142,10 @@
     </header>
 
     <!-- MAIN -->
-    <main id="main-content" class="flex-grow">
+    {{-- tabindex="-1": the skip link above points here, but a plain
+         <main> is not focusable, so in some browsers activating the
+         link scrolled without moving keyboard focus past the nav. --}}
+    <main id="main-content" tabindex="-1" class="flex-grow">
         @yield('content')
     </main>
 
