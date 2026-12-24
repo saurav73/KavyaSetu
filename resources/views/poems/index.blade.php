@@ -25,7 +25,23 @@
         @endif
 
         @if ($poems->isEmpty())
-            <p class="text-center text-gray-500 py-20 text-xl">No poems yet... be the first to share yours!</p>
+            {{-- "Be the first" was a dead end: guests cannot write until
+                 they register, and signed-in poets got no link either
+                 (unlike the My Poems empty state). Offer the next step. --}}
+            <div class="text-center py-20">
+                <p class="text-gray-500 text-xl">No published poems yet... be the first to share yours!</p>
+                @auth
+                    <a href="{{ route('poems.create') }}"
+                       class="inline-block mt-4 px-5 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
+                        Write a Poem
+                    </a>
+                @else
+                    <a href="{{ route('register') }}"
+                       class="inline-block mt-4 px-5 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
+                        Join to Share Yours
+                    </a>
+                @endauth
+            </div>
         @else
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @foreach ($poems as $poem)
