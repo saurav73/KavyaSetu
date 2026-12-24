@@ -75,9 +75,14 @@ class PoemController extends Controller
         $this->authorize('update', $poem);
         $poem->update($request->validated());
 
+        // Name the resulting visibility: this form is also where a poem
+        // is published/unpublished, and a bare "Poem updated." left the
+        // author unsure whether the Publish toggle took effect.
         return redirect()
             ->route('poems.show', $poem->slug)
-            ->with('success', 'Poem updated.');
+            ->with('success', $poem->is_published
+                ? 'Poem updated and published.'
+                : 'Poem updated and saved as a private draft.');
     }
 
     /**
