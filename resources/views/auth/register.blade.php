@@ -47,9 +47,15 @@
                 <div>
                     <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
                     <div class="mt-1">
-                        <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="255" required @error('password') aria-invalid="true" aria-describedby="password-error" @enderror
+                        {{-- State the 8-character minimum up front: it was
+                             only enforced server-side (min:8) and in
+                             minlength, so users learned it from a failed
+                             submit. The hint stays in aria-describedby
+                             alongside the error id when validation fails. --}}
+                        <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="255" required aria-describedby="password-hint{{ $errors->has('password') ? ' password-error' : '' }}" @error('password') aria-invalid="true" @enderror
                                class="appearance-none block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                     </div>
+                    <p id="password-hint" class="mt-1 text-sm text-gray-500">At least 8 characters.</p>
                     @error('password')
                         <p id="password-error" class="mt-1 text-sm text-red-600">{{ $message }}</p>
                     @enderror
