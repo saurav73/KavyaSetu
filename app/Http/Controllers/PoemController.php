@@ -17,7 +17,11 @@ class PoemController extends Controller
      */
     public function index()
     {
+        // Secondary id ordering: poems created in the same second tie on
+        // created_at, and without a tiebreaker their order can differ
+        // between page queries, duplicating or skipping poems in the feed.
         $poems = Poem::latest()
+            ->orderByDesc('id')
             ->with('user:id,name')
             ->where('is_published', true)
             ->simplePaginate(12);
@@ -101,7 +105,9 @@ class PoemController extends Controller
      */
     public function myPoems()
     {
-        $poems = auth()->user()->poems()->latest()->simplePaginate(10);
+        // orderByDesc('id') breaks created_at ties (same-second poems)
+        // so pagination order stays stable between page queries.
+        $poems = auth()->user()->poems()->latest()->orderByDesc('id')->simplePaginate(10);
         return view('poems.my', compact('poems'));
     }
 }
