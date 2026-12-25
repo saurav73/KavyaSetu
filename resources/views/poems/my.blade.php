@@ -46,10 +46,15 @@
                 <div class="flex items-center justify-between p-4">
 
                     <div class="flex items-center space-x-3">
-                        <img 
-                            src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}" 
-                            class="w-10 h-10 rounded-full"
-                            alt="">
+                        {{-- Local initial instead of ui-avatars.com: the
+                             external image sent the author's name to a
+                             third party on every My Poems load (once per
+                             poem) and could shift layout while loading.
+                             Decorative: the full name sits beside it. --}}
+                        <div aria-hidden="true"
+                            class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-semibold shrink-0">
+                            {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
+                        </div>
 
                         <div>
                             <p class="font-semibold text-gray-900">
