@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-25
+- Poem pagination is now deterministic: the public feed and My Poems ordered only by `created_at`, so poems created in the same second tied and their order could differ between page queries, duplicating or skipping poems across pages; both queries now break ties with `orderByDesc('id')`
+- The register form now states "At least 8 characters." under the password field (wired via `aria-describedby`, keeping the error id linked when validation fails): the minimum was only enforced server-side (`min:8`) and in `minlength`, so users learned it from a failed submit
+- My Poems no longer loads an avatar from ui-avatars.com, which sent the author's name to a third party on every page load (once per poem) and could shift layout while loading; it now renders a local initial circle, marked decorative since the full name sits beside it
+- Verified by grep/diff checks only: no PHP runtime on this machine, so `php artisan test`/Blade compilation could not be run
+
 ## 2026-12-24
 - The edit form's success message now names the resulting visibility ("Poem updated and published." / "Poem updated and saved as a private draft."): that form is also where a poem is published or unpublished, and the bare "Poem updated." left the author unsure whether the Publish toggle had taken effect
 - a11y: the skip link's target `<main id="main-content">` is now `tabindex="-1"`: a plain `<main>` is not focusable, so in some browsers activating "Skip to content" scrolled without moving keyboard focus past the nav, and the next Tab landed back in the header
