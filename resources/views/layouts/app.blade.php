@@ -33,7 +33,10 @@
                 </a>
 
                 <!-- Desktop Nav -->
-                <nav class="hidden md:flex items-center space-x-8">
+                {{-- Named landmarks: with the mobile menu below also a
+                     <nav>, an unlabelled pair is indistinguishable in a
+                     screen reader's landmark list. --}}
+                <nav aria-label="Primary" class="hidden md:flex items-center space-x-8">
 
                     <a href="{{ route('poems.index') }}" @if(request()->routeIs('poems.index', 'poems.show')) aria-current="page" @endif
                        class="hover:text-indigo-700 transition font-medium">
@@ -119,7 +122,9 @@
         </div>
 
         <!-- Mobile Menu -->
-        <div id="mobileMenu"
+        {{-- A <nav>, not a <div>: these links were outside any
+             navigation landmark, so landmark navigation skipped them. --}}
+        <nav id="mobileMenu" aria-label="Mobile"
              class="hidden md:hidden bg-white border-t border-gray-200 px-4 py-4 space-y-3">
 
             <a href="{{ route('poems.index') }}" @if(request()->routeIs('poems.index', 'poems.show')) aria-current="page" @endif
@@ -138,7 +143,7 @@
                     My Poems
                 </a>
             @endauth
-        </div>
+        </nav>
     </header>
 
     <!-- MAIN -->
