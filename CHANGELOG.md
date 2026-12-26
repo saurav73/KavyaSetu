@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-26
+- Email addresses are now treated case-insensitively: register and login lowercase the submitted email before validation, storage, and lookup, since uniqueness/matching otherwise depended on the database collation (MySQL's default is case-insensitive, SQLite compares case-sensitively, so the same address in different cases could register twice there and a differently-cased login would not match); login still falls back to the as-typed address so a pre-existing mixed-case account keeps working
+- Poem excerpts now squash whitespace before truncating to 160 characters: verse line breaks and blank lines counted towards the limit and ate the feed/My Poems cards' line-clamp lines, so a poem with short lines previewed only a few words (the poem page still shows the body with its line breaks intact)
+- a11y: the mobile menu is now a `<nav aria-label="Mobile">` instead of a plain `<div>` (its links sat outside any navigation landmark), and the desktop nav is named `aria-label="Primary"` so the two landmarks are distinguishable in a screen reader's landmark list
+- Verified by grep/diff and brace/tag-balance checks only: no PHP runtime on this machine, so `php artisan test`/Blade compilation could not be run
+
 ## 2026-12-25
 - Poem pagination is now deterministic: the public feed and My Poems ordered only by `created_at`, so poems created in the same second tied and their order could differ between page queries, duplicating or skipping poems across pages; both queries now break ties with `orderByDesc('id')`
 - The register form now states "At least 8 characters." under the password field (wired via `aria-describedby`, keeping the error id linked when validation fails): the minimum was only enforced server-side (`min:8`) and in `minlength`, so users learned it from a failed submit
