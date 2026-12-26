@@ -139,7 +139,11 @@ class Poem extends Model
      */
     public function getExcerptAttribute(): string
     {
-        return Str::limit($this->body, 160);
+        // Squash first: verse line breaks and blank lines counted
+        // towards the 160 characters and ate the cards' line-clamp
+        // lines, so a poem with short lines previewed only a few
+        // words. The full body keeps its line breaks on the poem page.
+        return Str::limit(Str::squash($this->body), 160);
     }
 
     /**
