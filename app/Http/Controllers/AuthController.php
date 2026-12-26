@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 /**
  * Handles user registration, login with remember-me support,
@@ -26,6 +27,8 @@ class AuthController extends Controller
      */
     public function register(Request $request)
     {
+        $this->normalizeEmail($request);
+
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
@@ -64,6 +67,11 @@ class AuthController extends Controller
      */
     public function login(Request $request)
     {
+        // Kept for the legacy fallback below: an account registered
+        // before normalisation may be stored with mixed case.
+        $rawEmail = $request->input('email');
+        $this->normalizeEmail($request);
+
         $request->validate([
             'email' => 'required|string|email|max:255',
             // string: register already requires it, but login only said
@@ -75,7 +83,14 @@ class AuthController extends Controller
         $credentials = $request->only('email', 'password');
         $remember = $request->filled('remember');
 
-        if (Auth::attempt($credentials, $remember)) {
+        // Second attempt with the as-typed email only when it differs:
+        // on a case-sensitive database (e.g. SQLite) a pre-normalisation
+        // mixed-case account would otherwise stop matching at login.
+        $authenticated = Auth::attempt($credentials, $remember)
+            || (is_string($rawEmail) && $rawEmail !== $credentials['email']
+                && Auth::attempt(['email' => $rawEmail, 'password' => $credentials['password']], $remember));
+
+        if ($authenticated) {
             $request->session()->regenerate();
             // intended(): the auth middleware stores the page a logged-out
             // visitor was heading for (e.g. /poems/create); honour it
@@ -87,6 +102,23 @@ class AuthController extends Controller
         return back()->withErrors([
             'email' => 'The provided credentials do not match our records.',
         ])->onlyInput('email', 'remember');
+    }
+
+    /**
+     * Lowercase the submitted email before validation/storage/lookup.
+     *
+     * Email uniqueness and login matching otherwise depend on the
+     * database collation: MySQL's default is case-insensitive, but
+     * SQLite compares case-sensitively, so "Poet@Example.com" and
+     * "poet@example.com" could register as two accounts there and a
+     * differently-cased login would not match. Non-string input is
+     * left alone for the string validation rule to reject.
+     */
+    private function normalizeEmail(Request $request): void
+    {
+        if (is_string($request->input('email'))) {
+            $request->merge(['email' => Str::lower($request->input('email'))]);
+        }
     }
 
     /**
