@@ -160,7 +160,11 @@
             <p class="text-sm">
                 © {{ date('Y') }} KavyaSetu. Crafted with passion for poets.
             </p>
-            <p class="text-xs mt-2 opacity-60">
+            {{-- No opacity-60 here: gray-400 at 60% over the gray-900
+                 footer blends to ~3.3:1 contrast, below the WCAG AA
+                 4.5:1 minimum for this small text; full gray-400 is
+                 ~7:1. --}}
+            <p class="text-xs mt-2">
                 Where words become timeless.
             </p>
         </div>
