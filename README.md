@@ -55,12 +55,14 @@ php artisan test
 
 `composer run test` does the same thing after clearing the config cache
 (`config:clear`, then `php artisan test`) — use it after changing `.env` or
-config files so stale cached config cannot mask a failure. The suite is
-currently only the Laravel scaffold `ExampleTest`s (one Feature,
-one Unit); there are no app-specific tests yet. Tests run on PHPUnit 11
+config files so stale cached config cannot mask a failure. Besides the
+Laravel scaffold `ExampleTest`s (one Feature, one Unit), the suite has
+`tests/Feature/EmailCaseInsensitivityTest.php` covering case-insensitive
+email registration/login. Tests run on PHPUnit 11
 (`phpunit/phpunit` ^11.5.3 in `composer.json`) — re-verified 2026-12-11.
-The `tests/` tree holds those two `ExampleTest`s plus the shared `TestCase.php`
-base class, counted from `tests/`.
+The `tests/` tree holds those two `ExampleTest`s, the email test, plus the
+shared `TestCase.php` base class (which disables Vite, so the suite needs
+no frontend build), counted from `tests/`.
 
 ## Project structure
 
