@@ -1,5 +1,11 @@
 # KavyaSetu Changelog
 
+## 2026-12-27
+- Added the first app-specific tests: `tests/Feature/EmailCaseInsensitivityTest.php` pins down the 2026-12-26 email normalisation (lowercased storage on register, duplicate rejection across cases, case-insensitive login, and the legacy mixed-case as-typed fallback), which previously had no coverage and otherwise depends on the database collation. `tests/TestCase.php` now disables Vite for the suite, since `public/build` is gitignored and rendering any page in a test on a fresh checkout threw `ViteManifestNotFoundException`; the README Tests section was updated to match
+- a11y: decorative glyphs in link labels ("Create one →", "← Back to All Poems", "+ Write", and the welcome page's call-to-action arrows) are now wrapped in `aria-hidden` spans, so screen readers no longer announce "right arrow"/"plus" noise around already-clear labels; visible text is unchanged
+- a11y: the footer tagline dropped its `opacity-60`: `text-xs` gray-400 at 60% over the gray-900 footer blends to ~3.3:1 contrast, below the WCAG AA 4.5:1 minimum for small text; full gray-400 is ~7:1
+- Verified by grep/diff, brace/tag-balance checks, and a computed contrast ratio only: no PHP runtime on this machine, so the new tests could not be executed and `php artisan test`/Blade compilation could not be run
+
 ## 2026-12-26
 - Email addresses are now treated case-insensitively: register and login lowercase the submitted email before validation, storage, and lookup, since uniqueness/matching otherwise depended on the database collation (MySQL's default is case-insensitive, SQLite compares case-sensitively, so the same address in different cases could register twice there and a differently-cased login would not match); login still falls back to the as-typed address so a pre-existing mixed-case account keeps working
 - Poem excerpts now squash whitespace before truncating to 160 characters: verse line breaks and blank lines counted towards the limit and ate the feed/My Poems cards' line-clamp lines, so a poem with short lines previewed only a few words (the poem page still shows the body with its line breaks intact)
