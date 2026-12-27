@@ -91,7 +91,7 @@
         <a 
             href="{{ route('poems.index') }}"
             class="text-indigo-600 hover:text-indigo-700 transition font-medium">
-            ← Back to All Poems
+            <span aria-hidden="true">←</span> Back to All Poems
         </a>
     </div>
 </div>

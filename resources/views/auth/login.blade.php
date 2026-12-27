@@ -71,7 +71,7 @@
                 <div class="text-center text-sm text-gray-600">
                     Don't have an account?
                     <a href="{{ route('register') }}" class="font-medium text-indigo-600 hover:text-indigo-500">
-                        Create one →
+                        Create one <span aria-hidden="true">→</span>
                     </a>
                 </div>
             </form>

@@ -19,12 +19,12 @@
                 @guest
                     <a href="{{ route('register') }}"
                        class="inline-flex items-center px-8 py-4 text-lg font-medium rounded-full text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg transition transform hover:-translate-y-1">
-                        Start Writing → 
+                        Start Writing <span aria-hidden="true">→</span>
                     </a>
                 @else
                     <a href="{{ route('poems.create') }}"
                        class="inline-flex items-center px-8 py-4 text-lg font-medium rounded-full text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg transition transform hover:-translate-y-1">
-                        Write New Poem →
+                        Write New Poem <span aria-hidden="true">→</span>
                     </a>
                 @endguest
 

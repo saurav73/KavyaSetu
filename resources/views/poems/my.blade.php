@@ -13,7 +13,7 @@
 
         <a href="{{ route('poems.create') }}"
            class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
-            + Write
+            <span aria-hidden="true">+</span> Write
         </a>
     </div>
 
